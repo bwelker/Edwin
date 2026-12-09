@@ -135,6 +135,27 @@ Reference for every real-time surface Edwin can reach. Use this BEFORE defaultin
 **Tool prefix:** `mcp__claude_ai_Brex__`
 **When to use:** Expense reports, card management, user lookup.
 
+### Floo MCP (Remote -- available if configured in `.mcp.json`)
+**Tool prefix:** `mcp__floo__`
+**Commands:** `list_orgs`, `list_apps`, `create_app`, `plan_deploy`, `list_deploys`, `get_logs`, `set_env_var`, plus sandbox tools (40 tools in total)
+**URL:** `https://api.getfloo.com/mcp`
+**Auth:** OAuth, or an `Authorization: Bearer` header with a Floo API key (`FLOO_KEY`). Get a key and see the full tool list at https://getfloo.com/docs/guides/mcp
+**Config:** Add the remote server to your `.mcp.json` (the file `setup.sh` generates for the local servers above):
+```json
+{
+  "mcpServers": {
+    "floo": {
+      "type": "http",
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FLOO_KEY}"
+      }
+    }
+  }
+}
+```
+**When to use:** Deploying and running production web apps Edwin builds: hosting, Postgres, sign-in for people and agents, scheduled jobs, file storage, secrets, and logs, managed through MCP.
+
 ---
 
 ## Local Infrastructure
